@@ -1,0 +1,39 @@
+specVersion: "4.0"
+metadata:
+  name: com.uit.kk.firstapp
+type: application
+framework:
+  name: SAPUI5
+  version: "1.147.2"
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.layout
+    - name: sap.uxap
+    - name: sap.ui.table
+    - name: themelib_sap_horizon
+    - name: sap.viz
+
+builder:
+  resources:
+    excludes:
+      - "test/e2e/**"
+server:
+  customMiddleware:
+    - name: "@ui5/middleware-code-coverage"
+      afterMiddleware: compression
+      configuration:
+        excludePatterns:
+          - "resources/"
+          - "test/"
+    - name: ui5-middleware-livereload
+      afterMiddleware: compression
+    - name: ui5-middleware-simpleproxy
+      mountPath: /sap/opu/odata
+      afterMiddleware: compression
+      configuration:
+        baseUri: "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata"
+        query:
+          sap-client: "100"
+        headers:
+          APIKey: "wJWdiq2t4swHVs3N1MWorlk9lqVddWWh"

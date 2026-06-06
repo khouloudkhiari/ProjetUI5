@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="com.uit.kk.firstapp.controller.NotFound"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+    displayBlock="true"
+>
+    <MessagePage
+        title="Erreur 404"
+        text="Oups ! Page introuvable"
+        description="La page que vous cherchez n'existe pas ou a été déplacée."
+        icon="sap-icon://document"
+        showNavButton="true"
+        navButtonPress=".onNavBack" 
+    />
+</mvc:View>

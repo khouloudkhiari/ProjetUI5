@@ -1,0 +1,213 @@
+<mvc:View
+    controllerName="com.uit.kk.firstapp.controller.CV"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:microchart="sap.suite.ui.microchart"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    height="100%"
+    displayBlock="true"
+>
+    <uxap:ObjectPageLayout id="ObjectPageLayout" 
+        showTitleInHeaderContent="false" 
+        alwaysShowContentHeader="true" 
+        preserveHeaderStateOnScroll="false" 
+        headerContentPinnable="true">
+        
+        <uxap:headerTitle>
+            <uxap:ObjectPageHeader
+                objectTitle="{cvModel>/profile/name}"
+                objectSubtitle="{cvModel>/profile/title}"
+                isObjectIconAlwaysVisible="false">
+                <uxap:actions>
+    <Button text="Télécharger CV" type="Emphasized" icon="sap-icon://download" press=".onDownloadCV"/>
+                </uxap:actions>
+
+            </uxap:ObjectPageHeader>
+        </uxap:headerTitle> 
+
+        <uxap:headerContent>
+            <layout:HorizontalLayout allowWrapping="true">
+                
+                <Avatar src="img/photoprofile.png" 
+                        displaySize="XL" 
+                        displayShape="Circle"
+                        class="sapUiMediumMarginEnd"/>
+                
+                <layout:VerticalLayout class="sapUiMediumMarginEnd" width="250px">
+                    <Link text="{cvModel>/profile/phone}" href="{= 'tel:' + ${cvModel>/profile/phone} }" icon="sap-icon://phone"/>
+                    <Link text="{cvModel>/profile/email}" href="{= 'mailto:' + ${cvModel>/profile/email} }" icon="sap-icon://email" class="sapUiSmallMarginTop"/>
+                    <Link text="{cvModel>/profile/location}" icon="sap-icon://map" class="sapUiSmallMarginTop"/>
+                </layout:VerticalLayout>
+
+                <layout:VerticalLayout width="450px" class="sapUiMediumMarginEnd">
+                    <Text text="{cvModel>/profile/bio}" />
+                    
+                    <ProgressIndicator 
+                        percentValue="{cvModel>/profile/profileCompletion}" 
+                        displayValue="{= ${cvModel>/profile/profileCompletion} + '%' }" 
+                        state="Success" 
+                        width="100%" 
+                        class="sapUiTinyMarginTop"/>
+                </layout:VerticalLayout>
+
+            </layout:HorizontalLayout>
+        </uxap:headerContent>
+
+        <uxap:sections>
+
+            <!-- SECTION : COMPÉTENCES -->
+            <uxap:ObjectPageSection title="Compétences" id="competencesSection">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Compétences" id="hardSkillsSubSection">
+                        <uxap:blocks>
+                            <VBox class="sapUiMediumMarginBottom">
+                                
+                                <Text text="Développement Frontend ; UI" class="sapUiTinyMarginBottom"  />
+                                <HBox wrap="Wrap" class="sapUiSmallMarginBottom" items="{cvModel>/skills/frontend}">
+                                    <Token text="{cvModel>}" editable="false" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+                                </HBox>
+                                
+                                <Text text="Cloud ; Architecture Data" class="sapUiTinyMarginBottom" />
+                                <HBox wrap="Wrap" class="sapUiSmallMarginBottom" items="{cvModel>/skills/cloud}">
+                                    <Token text="{cvModel>}" editable="false" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+                                </HBox>
+                                
+                                <Text text="Intelligence Artificielle ; Deep Learning" class="sapUiTinyMarginBottom" />
+                                <HBox wrap="Wrap" items="{cvModel>/skills/ai}">
+                                    <Token text="{cvModel>}" editable="false" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+                                </HBox>
+                                
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+
+<!-- SECTION : LANGUES -->
+<uxap:ObjectPageSection title="Langues" id="languesSection">
+    <uxap:subSections>
+        <uxap:ObjectPageSubSection title="Langues" id="languesSubSection">
+            <uxap:blocks>
+
+                <layout:Grid defaultSpan="XL12 L12 M12 S12">
+
+                     <VBox width="100%">
+                        <Title 
+                               level="H4"
+                               titleStyle="H5"
+                               class="sapUiSmallMarginBottom"/>
+
+                        <viz:VizFrame
+                                id="idLanguagesVizFrame"
+                                vizType="bar"
+                                width="100%"
+                                height="300px"
+                                uiConfig="{applicationSet:'fiori'}">
+
+                            <viz:dataset>
+                                <viz.data:FlattenedDataset data="{cvModel>/languages}">
+
+                                    <viz.data:dimensions>
+                                        <viz.data:DimensionDefinition
+                                                name="Langue"
+                                                value="{cvModel>name}"/>
+                                    </viz.data:dimensions>
+
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition
+                                                name="Niveau"
+                                                value="{cvModel>level}"/>
+                                    </viz.data:measures>
+
+                                </viz.data:FlattenedDataset>
+                            </viz:dataset>
+
+                            <viz:feeds>
+
+                                <viz.feeds:FeedItem
+                                        uid="valueAxis"
+                                        type="Measure"
+                                        values="Niveau"/>
+
+                                <viz.feeds:FeedItem
+                                        uid="categoryAxis"
+                                        type="Dimension"
+                                        values="Langue"/>
+
+                            </viz:feeds>
+
+                        </viz:VizFrame>
+
+                    </VBox> 
+
+                </layout:Grid>
+
+            </uxap:blocks>
+        </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+</uxap:ObjectPageSection>
+
+
+
+
+            <!-- SECTION : EXPÉRIENCES -->
+            <uxap:ObjectPageSection title="Expériences" id="experiencesSection">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Expériences" id="experiencesSubSection">
+                        <uxap:blocks>
+                            <VBox items="{cvModel>/experiences}">
+                                <VBox class="sapUiMediumMarginBottom">
+                                    <Title text="{cvModel>title} @ {cvModel>company}" level="H4" titleStyle="H4" class="sapUiTinyMarginBottom" />
+                                    <Label text="{cvModel>period}"  class="sapUiTinyMarginBottom" />
+                                    <Text text="{cvModel>description}"/>
+                                </VBox>
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- SECTION : FORMATIONS -->
+            <uxap:ObjectPageSection title="Formation" id="formationSection">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Formations" id="formationSubSection">
+                        <uxap:blocks>
+                            <VBox items="{cvModel>/formations}">
+                                <VBox class="sapUiMediumMarginBottom">
+                                    <Title text="{cvModel>degree}" level="H4" titleStyle="H4" class="sapUiTinyMarginBottom"/>
+                                    <Text text="{cvModel>school} — {cvModel>year}"/>
+                                </VBox>
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- SECTION : CERTIFICATIONS -->
+            <uxap:ObjectPageSection title="Certifications" id="certificationsSection">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Certifications" id="certificationsSubSection">
+                        <uxap:blocks>
+                            <layout:Grid defaultSpan="XL6 L6 M6 S12" content="{cvModel>/certifications}">
+                                <HBox class="sapUiSmallMargin" alignItems="Center">
+                                    <core:Icon src="{cvModel>icon}" size="2.5rem" class="sapUiMediumMarginEnd" color="#182b4a"/>
+                                    <VBox>
+                                        <Title text="{cvModel>title}" level="H4" titleStyle="H5"/>
+                                        <Text text="{cvModel>issuer} ({cvModel>year})" class="sapUiTinyMarginTop"/>
+                                    </VBox>
+                                </HBox>
+                            </layout:Grid>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

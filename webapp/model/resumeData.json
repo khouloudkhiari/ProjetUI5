@@ -1,0 +1,54 @@
+{
+  "profile": {
+    "name": "Khouloud KHIARI",
+    "title": "Développeur SAP UI5",
+    "phone": "+216 96 057 447",
+    "email": "KhouloudKHIARI@sap.com",
+    "location": "Tunisie",
+    "bio": "Développeur passionné par la création d'applications web modernes avec SAP UI5...",
+    "profileCompletion": 50
+  },
+  "skills": {
+    "frontend": ["SAPUI5 / OpenUI5", "JavaScript", "Fiori Design Guidelines"],
+    "cloud": ["AWS Cloud Practitioner", "SAP Analytics Cloud", "Docker ; Vagrant", "Git / DevOps"],
+    "ai": ["TensorFlow / Keras", "Convolutional Neural Networks (CNN)", "Computer Vision"]
+  },
+  "experiences": [
+    {
+      "id": "exp1",
+      "title": "Développeur SAP UI5",
+      "company": "SAP Tunisia",
+      "period": "2023 – Présent",
+      "description": "Développement d'applications Fiori pour clients SAP."
+    }
+  ],
+  "languages": [
+    { "name": "Arabe", "level": 100, "levelStr": "Maternelle", "state": "Success" },
+    { "name": "Français", "level": 90, "levelStr": "Bilingue", "state": "Success" },
+    { "name": "Anglais", "level": 80, "levelStr": "Professionnel", "state": "Warning" }
+  ],
+  "formations": [
+    {
+      "id": "form1",
+      "degree": "cycle d'ing en Informatique",
+      "school": "ESPRIT",
+      "year": "2022"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert1",
+      "title": "AWS Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "year": "2023",
+      "icon": "sap-icon://cloud"
+    },
+    {
+      "id": "cert2",
+      "title": "SAP Certified Developer",
+      "issuer": "SAP",
+      "year": "2023",
+      "icon": "sap-icon://certificate"
+    }
+  ]
+}
